@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwriting Recognition</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f7fa;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            width:420px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,.15);
+            text-align:center;
+        }
+
+        h1{
+            color:#333;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        input[type=file]{
+            width:100%;
+            padding:10px;
+            border:2px dashed #999;
+            border-radius:8px;
+            cursor:pointer;
+            margin-bottom:20px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .result{
+            margin-top:25px;
+            background:#e8f5e9;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        .digit{
+            font-size:40px;
+            color:#28a745;
+            font-weight:bold;
+            margin-top:10px;
+        }
+
+        img{
+            margin-top:20px;
+            width:180px;
+            display:none;
+            border-radius:10px;
+            border:2px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✍️ Handwriting Recognition</h1>
+
+    <p>Upload an image of a handwritten digit (0–9).</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="image"
+            id="imageInput"
+            accept="image/*"
+            onchange="previewImage(event)"
+            required
+        >
+
+        <img id="preview">
+
+        <br><br>
+
+        <button type="submit">
+            Predict Digit
+        </button>
+
+    </form>
+
+    {% if prediction is defined %}
+    <div class="result">
+        <h2>Prediction</h2>
+
+        <div class="digit">
+            {{ prediction }}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+    const preview = document.getElementById("preview");
+
+    preview.src = URL.createObjectURL(event.target.files[0]);
+
+    preview.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
+```
